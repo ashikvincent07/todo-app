@@ -1,0 +1,67 @@
+# api call for singup
+###
+POST http://127.0.0.1:8000/register/ 
+Content-Type: application/json
+
+{
+    "username":"user",
+    "password":"Password@123",
+    "email":"user@gmail.com"
+}
+
+
+# api call for login
+###
+POST http://127.0.0.1:8000/login/
+Content-Type: application/json
+
+{
+    "username":"user",
+    "password":"Password@123"
+}
+
+
+# api call for create tasks
+###
+POST http://127.0.0.1:8000/task/
+Content-Type: application/json
+Authorization: Basic user:Password@123
+
+{
+    "title": "Buy birthday gift for Mom",
+    "category": "personal",
+    "priority": "2",
+    "completed_status": false
+}
+
+
+
+# api call for list tasks of the owner
+###
+GET http://127.0.0.1:8000/task/
+Accept: application/json
+Authorization: Basic django:Password@123
+
+
+# api call for retrieve user task
+###
+GET http://127.0.0.1:8000/task/1/
+Accept: application/json
+Authorization: Basic django:Password@123
+
+
+# api call for update task of the owner
+###
+PUT http://127.0.0.1:8000/task/1/
+Content-Type: application/json
+Authorization: Basic django:Password@123
+
+{
+  
+}
+
+
+# api call for delete task
+###
+DELETE http://127.0.0.1:8000/task/6/
+Authorization: Basic django:Password@123

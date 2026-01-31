@@ -1,0 +1,249 @@
+:root {
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --accent: #f43f5e;
+    --glass: rgba(255, 255, 255, 0.75);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --text-main: #0f172a;
+    --text-sub: #64748b;
+}
+
+* {
+    box-sizing: border-box;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(244, 63, 94, 0.15) 0%, transparent 40%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: var(--text-main);
+}
+
+/* Responsive Glass Card */
+.card {
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 28px;
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Heading Styling */
+h2, h3 {
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(90deg, #6366f1, #f43f5e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Interactive Inputs */
+input, select {
+    width: 100%;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(0,0,0,0.05);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.5);
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus, select:focus {
+    background: white;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+    transform: translateY(-2px);
+}
+
+/* Floating Action Button Style */
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 16px;
+    padding: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+button:not(.delete-btn) {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.4);
+}
+
+button:hover {
+    transform: scale(1.02) translateY(-3px);
+    filter: brightness(1.1);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* Task Item: Modern List Style */
+.task-item {
+    background: rgba(255, 255, 255, 0.4);
+    margin-bottom: 12px;
+    padding: 18px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid transparent;
+}
+
+.task-item:hover {
+    background: white;
+    border-color: var(--glass-border);
+    box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+}
+
+.task-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.task-info strong {
+    font-size: 16px;
+    display: block;
+}
+
+.task-info small {
+    color: var(--text-sub);
+    text-transform: uppercase;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+/* Delete Button Overrides */
+.delete-btn {
+    background: rgba(244, 63, 94, 0.1);
+    color: var(--accent);
+    padding: 8px 16px;
+    font-size: 13px;
+}
+
+.delete-btn:hover {
+    background: var(--accent);
+    color: white;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 480px) {
+    .card {
+        padding: 1.5rem;
+        border-radius: 0; /* Full screen on mobile */
+        min-height: 100vh;
+    }
+    
+    body {
+        padding: 0;
+    }
+
+    .task-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .delete-btn {
+        width: 100%;
+    }
+}
+
+/* Hidden Class */
+.hidden { display: none !important; }
+
+/* Simple Entry Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#task-list > div {
+    animation: fadeIn 0.4s ease forwards;
+}
+
+.edit-btn {
+    background: rgba(99, 102, 241, 0.1) !important;
+    color: var(--primary) !important;
+    border: 1.5px solid rgba(99, 102, 241, 0.3) !important;
+    padding: 6px 14px !important;
+    width: auto !important;
+    font-size: 12px !important;
+}
+
+.edit-btn:hover {
+    background: var(--primary) !important;
+    color: white !important;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.task-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+
+/* Modal Overlay (The darkened background) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.7); /* Deep dark tint */
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    animation: fadeIn 0.2s ease-out;
+}
+
+/* Modal Content (The actual card) */
+.modal-content {
+    max-width: 400px;
+    transform: scale(1);
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.close-btn {
+    background: transparent !important;
+    color: var(--text-sub) !important;
+    font-size: 24px !important;
+    width: auto !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.hidden { display: none !important; }

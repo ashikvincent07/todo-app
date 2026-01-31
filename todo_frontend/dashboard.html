@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>My Tasks</title>
+</head>
+<body>
+    <div class="card">
+        <div style="display:flex; justify-content: space-between; align-items: center;">
+            <h2>My Tasks</h2>
+            <button onclick="logout()" style="width: auto; background: #ef4444; margin:0;">Logout</button>
+        </div>
+
+        <div id="create-task">
+            <input type="text" id="task-title" placeholder="What needs to be done?">
+            <div style="display: flex; gap: 10px;">
+                <div style="flex: 1;">
+                    <label>Category</label>
+                    <select id="task-category">
+                        <option value="personal">Personal</option>
+                        <option value="work">Work</option>
+                        <option value="home">Home</option>
+                    </select>
+                </div>
+                <div style="flex: 1;">
+                    <label>Priority</label>
+                    <select id="task-priority">
+                        <option value="1">Low</option>
+                        <option value="2" selected>Medium</option>
+                        <option value="3">High</option>
+                    </select>
+                </div>
+            </div>
+            <button onclick="createTask()">Add Task</button>
+        </div>
+        <hr>
+        <div id="task-list">Loading tasks...</div>
+    </div>
+
+   <div id="edit-modal" class="modal-overlay hidden">
+    <div class="modal-content card">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3>Update Task</h3>
+            <button onclick="closeModal()" class="close-btn">&times;</button>
+        </div>
+        
+        <input type="hidden" id="edit-id">
+        
+        <label>Task Title</label>
+        <input type="text" id="edit-title">
+        
+        <div style="display: flex; gap: 10px;">
+            <div style="flex: 1;">
+                <label>Category</label>
+                <select id="edit-category">
+                    <option value="personal">Personal</option>
+                    <option value="work">Work</option>
+                    <option value="home">Home</option>
+                </select>
+            </div>
+            <div style="flex: 1;">
+                <label>Priority</label>
+                <select id="edit-priority">
+                    <option value="1">Low</option>
+                    <option value="2">Medium</option>
+                    <option value="3">High</option>
+                </select>
+            </div>
+        </div>
+        
+        <button onclick="submitUpdate()" style="background: var(--primary); margin-top: 20px;">
+            Save Changes
+        </button>
+    </div>
+</div>
+
+    <script src="app.js"></script>
+    <script>
+        // Only fetch tasks if we have credentials
+        window.onload = () => {
+            if (!localStorage.getItem("user_creds")) {
+                window.location.href = "index.html";
+            } else {
+                fetchTasks();
+            }
+        };
+    </script>
+</body>
+</html>
